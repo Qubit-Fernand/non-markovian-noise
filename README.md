@@ -46,6 +46,8 @@ python -m spp_tn.demo --output results/my_spp_run --convergence
 
 ## 维护约定与记录
 
+- 2026-11-23：新增 [OU 跨门关联与 SPP 说明](docs/ou-cross-layer-memory.md)和合成轨迹图，说明噪声过程的 Markov 性、跨层统计及模型边界。
+
 - 2026-11-19：修复 CPU 收敛扫描的旧配置复用及基线线路匹配问题；新增回归与真实小规模扫描测试。TensorCircuitNG 中 CPU 包 107 passed、3 skipped（可选 Qiskit 未安装），主线 17 passed；pip check 与 Bash 语法检查通过。未改写历史结果。
 
 - 2026-11-19：归档 nmnoise 及其脚本／测试，主包只发现 spp_tn；旧 egg-info 与 references-local 用 trash 移至回收站，保留 ignore 规则。归档源码与旧结果未改写。验证：主线 17 项、归档 19 项测试通过；包发现与本轮相关的 104 个本地链接检查通过。
