@@ -79,6 +79,27 @@ python scripts/show_native.py --output docs/native_sqisw
 - 约定的时序：单比特 15 ns、sqisw 20 ns、每个脉冲块前 5 ns 空闲、Z 全部理想；命令行用 `--example ising4-sqisw --square-native`。
 - 坐标系：`RotatingFrames` 记录可调比特进出交换门时的 $R_z(\mp\Delta t)$ 及其补偿，默认补偿后不改变线路；`compensate=False` 时保留为相干误差。
 
+## H200 主机上的 CPU 验证（tmux）
+
+从 `heom_spp_cpu/` 目录运行。H200 上使用 `tmux` 挂后台，默认解释器为 `~/envs/heom-spp-cpu/bin/python`。该环境需已安装本包和用于采样进程树内存的 `psutil`。
+
+```bash
+bash scripts/h200/run.sh
+```
+
+启动器打印会话名和本次结果目录。单比特算例将 TDVP、RK4 与稀疏指数参考比较；四比特四层和五比特两层基准与静态积分参考比较。五比特另用 1、2、4 个 worker 测量同一批探针的吞吐。作业结束后，`exit_code` 记录程序退出状态，`report.json` 中的 `within_tolerance` 记录数值精度是否达标。
+
+五比特单参数扫描以已完成的基准目录为输入，每次只改变 HEOM 键维、SPP 时间键维或最大步长。下例使用报告对应的基准；复现新的一批时，将 `previous` 设为上一步打印的绝对路径。使用生成基准时的 Python 环境和求解器源码，并为扫描新建一个空目录。
+
+```bash
+previous="$HOME/results/heom_spp_cpu/validation-20261119T101457Z-ZrYxF5"
+out=$(mktemp -d "$HOME/results/heom_spp_cpu/q5-scan-XXXXXX")
+tmux new-session -d -s "heom-spp-${out##*/}" \
+    "$HOME/envs/heom-spp-cpu/bin/python" -u "$PWD/scripts/h200/scan_q5.py" "$previous" "$out"
+```
+
+扫描完成后查看 `$out/ranking.csv`。同一加细倍数内按联合概率 L2 误差的降幅排序，`l2_reduction` 为正表示相对基准改善。各组的参数、耗时和采样峰值 RSS 保存在同一目录。六比特试跑使用的独立补丁和结果目录见[数值实验报告](docs/h200-heom-spp-report-20261120.md)。
+
 ## 服务器（Slurm）
 
 把整个目录复制过去即可，不需要 `.git`、`results/` 和本地虚拟环境。在仓库根目录、激活环境后提交：
