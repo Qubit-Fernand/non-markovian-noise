@@ -26,6 +26,20 @@ def inverse_dense(p, n, *, max_entries=1_000_000, min_abs=1e-10):
     return walsh(MPS.from_dense(1/f), n, inverse=True)
 
 
+def pseudoinverse_dense(p, n, *, rcond=1e-12, max_entries=1_000_000):
+    """Return the kernel of the history-convolution Moore–Penrose inverse.
+
+    Walsh modes at or below rcond * max(abs(F_p)) are discarded. Convolving
+    the result with p projects onto the retained modes.
+    """
+    if not np.isfinite(rcond) or rcond < 0:
+        raise ValueError("rcond must be finite and nonnegative")
+    spectrum = walsh(p, n).dense(max_entries)
+    keep = np.abs(spectrum) > rcond * np.max(np.abs(spectrum))
+    reciprocal = np.divide(1, spectrum, out=np.zeros_like(spectrum), where=keep)
+    return walsh(MPS.from_dense(reciprocal), n, inverse=True)
+
+
 def real_tensor(p):
     """Real part via real block cores; no dense enumeration."""
     if len(p.cores) == 1:

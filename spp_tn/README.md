@@ -41,6 +41,14 @@ SPP 节点表示概率本身，HEOM 节点表示线性算符系数；它们都�
 
 ## 最小 Python 工作流
 
+要直接查看两层的全表，可在代码仓库根目录运行以下命令，输出路径取一个新目录。
+
+```bash
+conda run -n TensorCircuitNG python -m spp_tn.minimal_table --output results/minimal_spp_repeat
+```
+
+两个时长均为 0.7 的单比特空闲槽共享一个平稳 OU 模，耦合算符为 `Z/2`，`sigma=0.55`，`gamma=0.2`，HEOM 每模保留 10 级。[历史表](../results/minimal_spp_20261209/histories.csv)按错误标签列出原分布、增益 2 和 3 的卷积幂、有符号 PEC 权重及校正后的分布。[Walsh 表](../results/minimal_spp_20261209/walsh.csv)按对易字符标签列出原谱、逐点幂和伪逆谱。`pseudoinverse_dense` 求历史卷积算子的 Moore–Penrose 伪逆核，相对阈值默认为 `1e-12`。保留的模取倒数，舍弃的模取零。[运行摘要](../results/minimal_spp_20261209/summary.json)包含完整参数、对显式卷积矩阵的检查、PEC 的 Γ 和三点 Richardson 外推。
+
 ```python
 import numpy as np
 from spp_tn import Truncation, walsh

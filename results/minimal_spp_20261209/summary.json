@@ -1,0 +1,50 @@
+{
+  "model": "one shared stationary OU mode, operator Z/2, two idle slots, gate-after",
+  "duration_per_slot": 0.7,
+  "sigma": 0.55,
+  "gamma": 0.2,
+  "levels": 10,
+  "time_units": "arbitrary",
+  "time_svd_cutoff": 1e-14,
+  "rcond": 1e-12,
+  "versions": {
+    "python": "3.11.18",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "numpy": "2.4.6",
+    "scipy": "1.15.2",
+    "tensorcircuit-ng": "1.10.0",
+    "tensornetwork-ng": "0.5.1"
+  },
+  "probability": {
+    "total_real": 0.9999999999999999,
+    "total_imag": -3.1296361596292583e-34,
+    "normalization_error": 1.1102230246251565e-16,
+    "entries": 16,
+    "storage": 16,
+    "bonds": [
+      2
+    ],
+    "positivity_checked": true,
+    "min_probability": -1.2245799351904124e-51,
+    "negative_mass": 2.4900452528574992e-51,
+    "max_imaginary": 1.184227023085491e-20,
+    "valid": true
+  },
+  "min_abs_F_p": 0.8752579427690583,
+  "retained_modes": 16,
+  "p_ZZ_independent": 0.0011670896992748464,
+  "pec_gamma": 1.1445962758203414,
+  "pec_gamma_squared": 1.3101006346217952,
+  "pec_error_to_pinv_max": 3.905296225292787e-16,
+  "pec_residual_to_identity_max": 1.0365076541852936e-16,
+  "initial": "|+>",
+  "observable": "X",
+  "ideal": 0.9999999999999998,
+  "gains": {
+    "1": 0.8752579427690583,
+    "2": 0.7660764663803242,
+    "3": 0.6705145119678327
+  },
+  "richardson_123": 0.9980589411340349,
+  "pec_expectation": 0.9999999999999997
+}

@@ -12,7 +12,7 @@ pytest.importorskip("tensorcircuit", reason="install the tn-ng or tn-legacy extr
 from spp_tn import MPS, Truncation, characters, paulis, walsh
 from spp_tn.circuits import history_expectation, ising_slots, response_tensor, embed
 from spp_tn.heom import DenseHermiteHEOM, HermiteHEOM, Mode, Segment, Slot
-from spp_tn.mitigation import (amplify, inverse_als, inverse_dense, real_tensor,
+from spp_tn.mitigation import (amplify, inverse_als, inverse_dense, pseudoinverse_dense, real_tensor,
                                sample_corrections, quasiprobability_report)
 from spp_tn.pauli import I, X, Y, Z
 from spp_tn.process import build_spp, independent_model, probability_report, sample_histories
@@ -233,6 +233,18 @@ def test_inverse_als_matches_dense_and_pec_weights():
     assert cost["gamma"] > 1
     with pytest.raises(ValueError, match="singular"):
         inverse_dense(MPS.product([np.ones(4)/4]), 1)
+
+
+@pytest.mark.parametrize("imbalance", [0., 1e-9, .1])
+def test_pseudoinverse_dense_against_history_convolution(imbalance):
+    # Each draw applies II or ZZ. At equal weights eight Walsh modes vanish.
+    table = np.zeros((4, 4))
+    table[0, 0], table[3, 3] = .5 + imbalance, .5 - imbalance
+    rcond = 1e-8
+    q = pseudoinverse_dense(MPS.from_dense(table), 1, rcond=rcond).dense()
+    indices = np.bitwise_xor.outer(np.arange(16), np.arange(16))
+    assert_allclose(q.ravel()[indices], np.linalg.pinv(table.ravel()[indices], rcond=rcond),
+                    atol=1e-13, rtol=0)
 
 
 def test_ising_slots_and_tc_error_order():

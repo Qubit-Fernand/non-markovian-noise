@@ -19,3 +19,5 @@ tmp/
 
 # Local CI draft; publishing it requires GitHub workflow authorization.
 /.github/workflows/spp-tn.yml
+
+12.1 meeting/
